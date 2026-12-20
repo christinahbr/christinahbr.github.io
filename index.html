@@ -5,45 +5,119 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christina Huber</title>
 <meta name="description" content="Christina Huber, behavioral scientist at UCLA studying how people build shared understanding in conversation, with other humans and AI.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-body { font-family: "Avenir Next", Avenir, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.55; color: #222; margin: 0; background: #fff; }
-main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
-h1 { font-size: 2.1rem; margin: 0 0 .25rem; line-height: 1.2; }
-.header { display: flex; align-items: center; gap: 1.5rem; margin: 0 0 2rem; }
-.header .links { margin: 0; }
-.headshot { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; flex: none; }
-@media (max-width: 480px) { .header { flex-direction: column; align-items: flex-start; gap: 1rem; } .headshot { width: 112px; height: 112px; } }
-.links { margin: 0 0 2rem; font-size: 1rem; }
-.sep { color: #999; margin: 0 .55rem; }
+:root {
+  --sage: #4f6f55;        /* text-safe accent: name, links, icons */
+  --sage-mid: #7f9e83;    /* headshot ring, borders */
+  --sage-soft: #e6eee4;   /* pills, cards */
+  --sage-line: #cddbc9;   /* link highlight */
+  --ink: #23302a;
+  --muted: #5b675f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: "Avenir Next", Avenir, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; color: var(--ink); margin: 0; background: #fff; }
+
+/* top bar */
+.topbar { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--sage-line); }
+.topbar-inner { max-width: 72rem; margin: 0 auto; padding: .7rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.brand { font-weight: 600; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+.pills { display: flex; gap: .5rem; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.pills a { display: inline-block; padding: .45rem 1.05rem; border-radius: 999px; background: var(--sage-soft); color: var(--ink); text-decoration: none; font-weight: 500; font-size: .98rem; transition: background .15s, color .15s; }
+.pills a:hover { background: var(--sage); color: #fff; }
+
+main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 3rem; }
+section { scroll-margin-top: 5rem; }
+
+/* hero */
+.hero { text-align: center; margin: 0 0 2.25rem; }
+.headshot { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; border: 4px solid var(--sage-mid); box-shadow: 0 6px 18px rgba(79,111,85,.18); }
+h1 { font-size: 2.3rem; margin: 1rem 0 .2rem; line-height: 1.2; color: var(--sage); font-weight: 600; }
+.subtitle { margin: 0; color: var(--muted); font-size: 1.08rem; }
+.icons { display: flex; justify-content: center; gap: 2rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.icons a { display: flex; flex-direction: column; align-items: center; gap: .3rem; color: var(--sage); text-decoration: none; font-size: .95rem; font-weight: 500; }
+.icons .circle { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--sage-mid); display: grid; place-items: center; font-size: 1.2rem; background: #fff; transition: background .15s, color .15s; }
+.icons a:hover .circle { background: var(--sage); color: #fff; }
+
+/* text */
 p { font-size: 1.05rem; margin: 0 0 1rem; }
-h2 { font-size: 1.25rem; margin: 2.5rem 0 1rem; padding-bottom: .3rem; border-bottom: 1px solid #ddd; }
-a { color: #2a4d7a; }
-a:hover { color: #111; }
-a:focus-visible { outline: 2px solid #2a4d7a; outline-offset: 2px; }
-.project { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem 1.25rem; margin: 0 0 1rem; }
-.project h3 { font-size: 1.05rem; margin: 0 0 .35rem; }
-.project h3 a { text-decoration: none; }
-.project h3 a:hover { text-decoration: underline; }
-.project p { font-size: 1rem; margin: 0 0 .5rem; color: #333; }
-.project .more { font-size: .95rem; margin: 0; }
-.lang { font-size: .9rem; color: #555; font-weight: 500; margin-left: .4rem; }
+h2 { font-size: 1.35rem; margin: 2.75rem 0 1rem; color: var(--sage); font-weight: 600; }
+a { color: var(--ink); font-weight: 600; text-decoration: none; background-image: linear-gradient(var(--sage-line), var(--sage-line)); background-size: 100% .35em; background-position: 0 92%; background-repeat: no-repeat; transition: background-size .15s; }
+a:hover { background-size: 100% 100%; }
+a:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; border-radius: 3px; }
+.pills a, .icons a, .brand { background-image: none; }
+
+/* projects */
+.project { background: var(--sage-soft); border-radius: 14px; padding: 1.1rem 1.35rem; margin: 0 0 1rem; }
+.project h3 { font-size: 1.08rem; margin: 0 0 .35rem; }
+.project h3 a { background-image: none; }
+.project h3 a:hover { color: var(--sage); }
+.project p { font-size: 1rem; margin: 0 0 .5rem; color: #2f3b34; }
+.project .more { font-size: .97rem; margin: 0; }
+.project .more a { background-image: linear-gradient(#b3c8ae, #b3c8ae); }
+.lang { font-size: .9rem; color: var(--muted); font-weight: 500; margin-left: .45rem; }
+.sep { color: var(--sage-mid); margin: 0 .55rem; }
+
+.teach-group { margin: 0 0 1.4rem; }
+.teach-group h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
+.courses { list-style: none; margin: 0; padding: 0; }
+.courses li { padding: .55rem 0; border-bottom: 1px solid var(--sage-soft); }
+.courses li:last-child { border-bottom: none; }
+.course { font-weight: 600; display: block; }
+.course-meta { color: var(--muted); font-size: .97rem; }
+.quotes { display: grid; gap: .9rem; margin: .5rem 0 0; }
+blockquote { margin: 0; background: var(--sage-soft); border-radius: 12px; padding: .9rem 1.15rem .9rem 3rem; position: relative; }
+blockquote::before { content: "\201C"; position: absolute; left: .85rem; top: .2rem; font-size: 2.6rem; line-height: 1; color: var(--sage-mid); font-family: Georgia, serif; }
+blockquote p { margin: 0 0 .35rem; font-style: italic; font-size: 1rem; }
+blockquote cite { font-style: normal; color: var(--muted); font-size: .92rem; }
+
+/* skyline */
+.skyline { display: block; width: 100%; max-width: 46rem; height: auto; margin: 2.5rem auto 0; color: #6d8571; }
+
+@media (max-width: 600px) {
+  .topbar-inner { justify-content: center; }
+  .brand { display: none; }
+  h1 { font-size: 1.9rem; }
+  .headshot { width: 140px; height: 140px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
-<main>
-<div class="header">
-<img class="headshot" src="headshot.jpg" alt="Christina Huber" width="132" height="132">
-<div>
-<h1>Christina Huber</h1>
-<p class="links"><a href="https://www.linkedin.com/in/christina-huber/">LinkedIn</a><span class="sep" aria-hidden="true">·</span><a href="https://github.com/christinahbr">GitHub</a></p>
+<header class="topbar">
+<div class="topbar-inner">
+<a class="brand" href="#about">Christina Huber</a>
+<nav aria-label="Sections">
+<ul class="pills">
+<li><a href="#about">About</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#teaching">Teaching</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
 </div>
+</header>
+
+<main>
+<section id="about">
+<div class="hero">
+<img class="headshot" src="headshot.jpg" alt="Christina Huber" width="168" height="168">
+<h1>Christina Huber</h1>
+<p class="subtitle">Behavioral scientist · PhD candidate in Psychology, UCLA</p>
+<ul class="icons">
+<li><a href="https://www.linkedin.com/in/christina-huber/"><span class="circle"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span>LinkedIn</a></li>
+<li><a href="https://github.com/christinahbr"><span class="circle"><i class="fa-brands fa-github" aria-hidden="true"></i></span>GitHub</a></li>
+</ul>
 </div>
 
 <p>Hi, I'm Christina! I'm a behavioral scientist finishing my PhD in Psychology at UCLA (expected early 2027). My research examines how people build shared understanding in conversation, with other humans and AI, using methods spanning randomized experiments, longitudinal and quasi-experimental designs, surveys, interviews, and neuroimaging.</p>
 <p>Beyond the lab, I've built research tools, studied clinicians, and taught business leaders. I developed and validated an LLM-based pipeline to code relational behavior at scale, calibrated against expert human coders. At RAND, I led survey research with 1,500+ clinicians on how information environments shape clinical decision-making, and as a teaching fellow at UCLA Anderson, I've translated behavioral science for MBA and Executive MBA students across five courses. I work mostly in R and Python, with some MATLAB for neuroimaging and JavaScript for online experiments.</p>
-<p>I'm looking for roles at the intersection of UX research and behavioral science, where rigorous measurement of health, behavior, or AI systems can help organizations make better decisions. I'll be based in San Francisco starting in February 2027. Feel free to reach out on <a href="https://www.linkedin.com/in/christina-huber/">LinkedIn</a>!</p>
+<p>I'm looking for roles at the intersection of UX research and behavioral science, where rigorous measurement of health, behavior, or AI systems can help organizations make better decisions. I'll be based in San Francisco starting in February 2027.</p>
 <p>Outside of work, I love to explore new hobbies, like learning salsa and bachata and making candles. On weekends, you can usually find me playing video game RPGs or conducting fieldwork in social behavior (watching trashy reality TV).</p>
+</section>
 
+<section id="projects">
 <h2>Projects</h2>
 
 <div class="project">
@@ -60,7 +134,7 @@ a:focus-visible { outline: 2px solid #2a4d7a; outline-offset: 2px; }
 
 <div class="project">
 <h3><a href="https://christinahbr.github.io/covid-clinician-information/">Clinician information sources during COVID-19</a><span class="lang">R</span></h3>
-<p>Analysis code for a national survey of more than 1,600 emergency physicians and nurses about where they turned for information early in the COVID-19 pandemic and how those sources related to adoption of new care practices.</p>
+<p>Analysis code for a national survey of more than 1,600 emergency physicians and nurses about where they turned for information early in the COVID-19 pandemic and how those sources related to adoption of emerging care practices.</p>
 <p class="more"><a href="https://christinahbr.github.io/covid-clinician-information/">Exploratory results</a><span class="sep" aria-hidden="true">·</span><a href="https://github.com/christinahbr/covid-clinician-information">Code</a></p>
 </div>
 
@@ -69,6 +143,89 @@ a:focus-visible { outline: 2px solid #2a4d7a; outline-offset: 2px; }
 <p>A reaction-time task built in PsychoPy with custom JavaScript, testing whether forming one interpretation of an ambiguous scene makes alternative interpretations harder to access.</p>
 <p class="more"><a href="https://github.com/christinahbr/naive-realism-task/blob/main/docs/results.md">Results from five studies</a><span class="sep" aria-hidden="true">·</span><a href="https://github.com/christinahbr/naive-realism-task">Code</a></p>
 </div>
+</section>
+
+<section id="teaching">
+<h2>Teaching</h2>
+<p>I've taught 13 courses across UCLA's Psychology Department and Anderson School of Management, from undergraduate lab sections to Executive MBA classes.</p>
+
+<div class="teach-group">
+<h3>UCLA Anderson School of Management</h3>
+<ul class="courses">
+<li><span class="course">Persuasion and Influence</span><span class="course-meta">Spring 2023, Spring 2025, and Fall 2025 · Noah Goldstein</span></li>
+<li><span class="course">Power and Influence in Diverse Organizations (Executive MBA)</span><span class="course-meta">Fall 2023 · Andrea Dittmann</span></li>
+<li><span class="course">Critical Milestones in Preparing for a Life of Leadership</span><span class="course-meta">Spring 2026 · Noah Goldstein and Peter Guber</span></li>
+</ul>
+</div>
+
+<div class="teach-group">
+<h3>UCLA Psychology</h3>
+<p>Introductory Psychology, Research Methods (three times), Cognitive Psychology, Health Psychology, Social Neuroscience, and Neuroscience of Emotion</p>
+</div>
+
+<div class="teach-group">
+<h3>Guest lectures</h3>
+<ul class="courses">
+<li><span class="course">Seeing Eye to Eye: How Beliefs and Social Interaction Shape Shared Understanding in the Brain</span><span class="course-meta">Social Neuroscience, UCLA, Winter 2026</span></li>
+<li><span class="course">Perceiving Others</span><span class="course-meta">Social Psychology, Los Angeles City College, Fall 2023</span></li>
+</ul>
+</div>
+
+<div class="teach-group">
+<h3>Student feedback</h3>
+<div class="quotes">
+<blockquote><p>…the way she broke down complex psychological concepts made them easier to grasp. Her explanations often included practical examples, which helped deepen our understanding and connect theory to real–life situations.</p><cite>Research Methods lab, Fall 2025</cite></blockquote>
+<blockquote><p>…she demonstrated that she was a powerful communicator and did a good job at explaining the concepts well.</p><cite>Social Neuroscience, Winter 2026</cite></blockquote>
+<blockquote><p>She exudes a warmth and willingness to help not common among TAs, and went above and beyond what was required for leading sections.</p><cite>Cognitive Psychology, Summer 2025</cite></blockquote>
+<blockquote><p>She was extremely knowledgeable about the subject, she was very approachable, and she made everyone feel like they belonged in this class.</p><cite>Research Methods lab, Fall 2025</cite></blockquote>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>Feel free to reach out on <a href="https://www.linkedin.com/in/christina-huber/">LinkedIn</a>! You can find my code on <a href="https://github.com/christinahbr">GitHub</a>.</p>
+</section>
+
+<svg class="skyline" viewBox="0 0 840 130" role="img" aria-label="Line drawing of the San Francisco skyline with the Golden Gate Bridge" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- water / ground -->
+  <path d="M0 118 C60 114 110 120 170 117 S290 113 350 117 S470 121 540 116 S680 112 740 117 S810 120 840 117"/>
+  <!-- Golden Gate Bridge -->
+  <g>
+    <path d="M10 92 H318"/>
+    <path d="M10 96 H318" stroke-width="1"/>
+    <!-- towers -->
+    <path d="M86 117 V26 M98 117 V26 M84 26 H100 M86 44 H98 M86 62 H98 M86 80 H98"/>
+    <path d="M226 117 V26 M238 117 V26 M224 26 H240 M226 44 H238 M226 62 H238 M226 80 H238"/>
+    <!-- main cable -->
+    <path d="M10 74 Q50 50 92 28 Q162 96 232 28 Q276 52 318 74"/>
+    <!-- suspenders -->
+    <path stroke-width="0.9" d="M30 64 V92 M50 54 V92 M70 42 V92 M112 44 V92 M127 54 V92 M142 61 V92 M157 64 V92 M172 64 V92 M187 61 V92 M202 54 V92 M217 43 V92 M254 42 V92 M274 52 V92 M296 63 V92"/>
+  </g>
+  <!-- hill with Coit Tower -->
+  <path d="M330 117 C350 100 380 96 410 104 C425 108 435 114 445 117"/>
+  <path d="M376 98 V74 H386 V98 M374 74 H388 M376 70 H386 V74 M378 70 V66 H384 V70 M379 80 V96 M383 80 V96" stroke-width="1.3"/>
+  <!-- downtown -->
+  <g>
+    <path d="M445 117 V86 H462 V117"/>
+    <path d="M462 117 V74 H476 V117"/>
+    <!-- Transamerica Pyramid -->
+    <path d="M478 117 L494 32 L510 117 M494 32 V18 M486 72 L476 82 M502 72 L512 82"/>
+    <path d="M512 117 V80 H530 V117 M516 88 H526 M516 96 H526 M516 104 H526"/>
+    <!-- Salesforce Tower -->
+    <path d="M534 117 V28 C534 16 556 16 556 28 V117 M540 40 V112 M545 34 V112 M550 40 V112"/>
+    <path d="M558 117 V66 H574 V117 M562 74 H570 M562 84 H570 M562 94 H570"/>
+    <path d="M576 117 V52 H590 L596 46 V117 M580 60 V112 M586 58 V112 M592 54 V112"/>
+    <path d="M598 117 V78 H616 V117"/>
+    <path d="M618 117 V60 H630 V117 M622 66 V112 M626 66 V112"/>
+    <path d="M632 117 V88 H652 V117"/>
+  </g>
+  <!-- painted ladies -->
+  <path d="M662 117 V100 L670 92 L678 100 V117 M678 117 V100 L686 92 L694 100 V117 M694 117 V100 L702 92 L710 100 V117 M668 106 H672 M684 106 H688 M700 106 H704" stroke-width="1.3"/>
+  <!-- hill with Sutro Tower -->
+  <path d="M716 117 C740 98 780 92 812 104 C825 109 833 114 840 117"/>
+  <path d="M790 96 L784 40 M790 96 L796 40 M784 40 L790 30 L796 40 M778 52 H802 M780 66 H800 M790 30 V18 M778 52 V46 M802 52 V46 M784 66 L796 52 M796 66 L784 52" stroke-width="1.3"/>
+</svg>
 </main>
 </body>
 </html>
