@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Christina Huber</title>
+<meta name="description" content="Christina Huber, behavioral scientist at UCLA studying how people build shared understanding in conversation, with other humans and AI.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --blue: #2b6f88;        /* text-safe accent: name, links, icons */
+  --blue-mid: #3a88a5;    /* headshot ring, borders */
+  --blue-soft: #e4f0f4;   /* pills, cards */
+  --blue-line: #c5dee7;   /* link highlight */
+  --ink: #1f2c33;
+  --muted: #56646b;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: "Avenir Next", Avenir, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; color: var(--ink); margin: 0; background: #fff; }
+
+/* top bar */
+.topbar { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--blue-line); }
+.topbar-inner { max-width: 72rem; margin: 0 auto; padding: .7rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.brand { font-weight: 600; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+.pills { display: flex; gap: .5rem; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.pills a { display: inline-block; padding: .45rem 1.05rem; border-radius: 999px; background: var(--blue-soft); color: var(--ink); text-decoration: none; font-weight: 500; font-size: .98rem; transition: background .15s, color .15s; }
+.pills a:hover { background: var(--blue); color: #fff; }
+
+main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 3rem; }
+section { scroll-margin-top: 5rem; }
+
+/* hero */
+.hero { text-align: center; margin: 0 0 2.25rem; }
+.headshot { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; box-shadow: 0 6px 18px rgba(43,111,136,.18); }
+h1 { font-size: 2.3rem; margin: 1rem 0 .2rem; line-height: 1.2; color: var(--blue); font-weight: 600; }
+.subtitle { margin: 0; color: var(--muted); font-size: 1.08rem; }
+.icons { display: flex; justify-content: center; gap: 2rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.icons a { display: flex; flex-direction: column; align-items: center; gap: .3rem; color: var(--blue); text-decoration: none; font-size: .95rem; font-weight: 500; }
+.icons .circle { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--blue-mid); display: grid; place-items: center; font-size: 1.2rem; background: #fff; transition: background .15s, color .15s; }
+.icons-left { justify-content: flex-start; }
+.icons a:hover .circle { background: var(--blue); color: #fff; }
+
+/* text */
+p { font-size: 1.05rem; margin: 0 0 1rem; }
+h2 { font-size: 1.35rem; margin: 2.75rem 0 1rem; color: var(--blue); font-weight: 600; }
+a { color: var(--ink); font-weight: 600; text-decoration: none; background-image: linear-gradient(var(--blue-line), var(--blue-line)); background-size: 100% .35em; background-position: 0 92%; background-repeat: no-repeat; transition: background-size .15s; }
+a:hover { background-size: 100% 100%; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 3px; }
+.pills a, .icons a, .brand { background-image: none; }
+
+/* projects */
+.project { background: var(--blue-soft); border-radius: 14px; padding: 1.1rem 1.35rem; margin: 0 0 1rem; }
+.project h3 { font-size: 1.08rem; margin: 0 0 .35rem; }
+.project h3 a { background-image: none; }
+.project h3 a:hover { color: var(--blue); }
+.project p { font-size: 1rem; margin: 0 0 .5rem; color: #2b3940; }
+.project .more { font-size: .97rem; margin: 0; }
+.project .more a { background-image: linear-gradient(#b3d4e0, #b3d4e0); }
+.lang { font-size: .9rem; color: var(--muted); font-weight: 500; margin-left: .45rem; }
+.sep { color: var(--blue-mid); margin: 0 .55rem; }
+
+.teach-group { margin: 0 0 1.4rem; }
+.teach-group h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
+.courses { list-style: none; margin: 0; padding: 0; }
+.courses li { padding: .55rem 0; border-bottom: 1px solid var(--blue-soft); }
+.courses li:last-child { border-bottom: none; }
+.course { font-weight: 600; display: block; }
+.course-meta { color: var(--muted); font-size: .97rem; }
+.quotes { display: grid; gap: .9rem; margin: .5rem 0 0; }
+blockquote { margin: 0; background: var(--blue-soft); border-radius: 12px; padding: .9rem 1.15rem .9rem 3rem; position: relative; }
+blockquote::before { content: "\201C"; position: absolute; left: .85rem; top: .2rem; font-size: 2.6rem; line-height: 1; color: var(--blue-mid); font-family: Georgia, serif; }
+blockquote p { margin: 0 0 .35rem; font-style: italic; font-size: 1rem; }
+blockquote cite { font-style: normal; color: var(--muted); font-size: .92rem; }
+
+/* skyline */
+.skyline { display: block; width: 100%; max-width: 46rem; height: auto; margin: 2.5rem auto 0; color: #5a9ab2; }
+
+@media (max-width: 600px) {
+  .topbar-inner { justify-content: center; }
+  .brand { display: none; }
+  h1 { font-size: 1.9rem; }
+  .headshot { width: 140px; height: 140px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+.skyline .thin { stroke-width: 1.1; opacity: .85; }
+.skyline { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.pills a[aria-current="page"] { background: var(--blue); color: #fff; }
+main > section > h2:first-child { font-size: 2rem; margin-top: 2.5rem; }
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-inner">
+<a class="brand" href="../">Christina Huber</a>
+<nav aria-label="Pages">
+<ul class="pills">
+<li><a href="../">About</a></li>
+<li><a href="../projects/">Projects</a></li>
+<li><a href="../teaching/">Teaching</a></li>
+<li><a href="../contact/" aria-current="page">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main>
+<section id="contact">
+<h2>Contact</h2>
+<p>Feel free to reach out on <a href="https://www.linkedin.com/in/christina-huber/">LinkedIn</a>! You can find my code on <a href="https://github.com/christinahbr">GitHub</a>.</p>
+<ul class="icons icons-left">
+<li><a href="https://www.linkedin.com/in/christina-huber/"><span class="circle"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span>LinkedIn</a></li>
+<li><a href="https://github.com/christinahbr"><span class="circle"><i class="fa-brands fa-github" aria-hidden="true"></i></span>GitHub</a></li>
+</ul>
+</section>
+
+<svg class="skyline" viewBox="0 0 840 150" role="img" aria-label="Line drawing of the Golden Gate Bridge in fog">
+<path fill="var(--blue-soft)" opacity=".35" d="M0 92 C90 62 180 60 270 82 S450 110 560 80 S740 46 840 72 V150 H0Z"/>
+<g fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M240 33 Q420.0 155 600 33"/>
+<path d="M240 33 Q172.0 74.5 104 98"/>
+<path d="M600 33 Q668.0 74.5 736 98"/>
+<path class="thin" d="M252.9 41.4V98 M265.7 49.2V98 M278.6 56.3V98 M291.4 62.9V98 M304.3 68.8V98 M317.1 74.1V98 M330.0 78.8V98 M342.9 82.8V98 M355.7 86.2V98 M368.6 89.0V98 M381.4 91.2V98 M394.3 92.8V98 M407.1 93.7V98 M420.0 94.0V98 M432.9 93.7V98 M445.7 92.8V98 M458.6 91.2V98 M471.4 89.0V98 M484.3 86.2V98 M497.1 82.8V98 M510.0 78.8V98 M522.9 74.1V98 M535.7 68.8V98 M548.6 62.9V98 M561.4 56.3V98 M574.3 49.2V98 M587.1 41.4V98 M224.9 42.0V98 M209.8 50.6V98 M194.7 58.7V98 M179.6 66.3V98 M164.4 73.6V98 M149.3 80.3V98 M134.2 86.7V98 M119.1 92.6V98 M615.1 42.0V98 M630.2 50.6V98 M645.3 58.7V98 M660.4 66.3V98 M675.6 73.6V98 M690.7 80.3V98 M705.8 86.7V98 M720.9 92.6V98"/>
+<path d="M98 98H742"/><path class="thin" d="M98 103H742"/>
+<path d="M232.0 124 L233.5 30 M248.0 124 L246.5 30 M233.5 30H246.5"/>
+<path class="thin" d="M233.1 47.0H246.9 M233.1 64.0H246.9 M233.1 81.0H246.9 M232.7 104L247.3 120 M247.3 104L232.7 120"/>
+<path d="M592.0 124 L593.5 30 M608.0 124 L606.5 30 M593.5 30H606.5"/>
+<path class="thin" d="M593.1 47.0H606.9 M593.1 64.0H606.9 M593.1 81.0H606.9 M592.7 104L607.3 120 M607.3 104L592.7 120"/></g>
+<path fill="var(--blue-line)" opacity=".5" filter="url(#fog)" d="M0 112 C110 92 210 94 320 108 S520 128 640 106 S780 90 840 98 V150 H0Z"/>
+<path fill="var(--blue-mid)" opacity=".55" d="M0 132 C130 118 260 120 380 130 S600 142 720 126 S810 120 840 124 V150 H0Z"/>
+<defs><filter id="fog" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="3"/></filter></defs></svg>
+</main>
+</body>
+</html>

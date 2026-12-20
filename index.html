@@ -32,12 +32,13 @@ section { scroll-margin-top: 5rem; }
 
 /* hero */
 .hero { text-align: center; margin: 0 0 2.25rem; }
-.headshot { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; border: 4px solid var(--blue-mid); box-shadow: 0 6px 18px rgba(43,111,136,.18); }
+.headshot { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; box-shadow: 0 6px 18px rgba(43,111,136,.18); }
 h1 { font-size: 2.3rem; margin: 1rem 0 .2rem; line-height: 1.2; color: var(--blue); font-weight: 600; }
 .subtitle { margin: 0; color: var(--muted); font-size: 1.08rem; }
 .icons { display: flex; justify-content: center; gap: 2rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .icons a { display: flex; flex-direction: column; align-items: center; gap: .3rem; color: var(--blue); text-decoration: none; font-size: .95rem; font-weight: 500; }
 .icons .circle { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--blue-mid); display: grid; place-items: center; font-size: 1.2rem; background: #fff; transition: background .15s, color .15s; }
+.icons-left { justify-content: flex-start; }
 .icons a:hover .circle { background: var(--blue); color: #fff; }
 
 /* text */
@@ -82,18 +83,22 @@ blockquote cite { font-style: normal; color: var(--muted); font-size: .92rem; }
   .headshot { width: 140px; height: 140px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+.skyline .thin { stroke-width: 1.1; opacity: .85; }
+.skyline { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.pills a[aria-current="page"] { background: var(--blue); color: #fff; }
+main > section > h2:first-child { font-size: 2rem; margin-top: 2.5rem; }
 </style>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-inner">
-<a class="brand" href="#about">Christina Huber</a>
-<nav aria-label="Sections">
+<a class="brand" href="./">Christina Huber</a>
+<nav aria-label="Pages">
 <ul class="pills">
-<li><a href="#about">About</a></li>
-<li><a href="#projects">Projects</a></li>
-<li><a href="#teaching">Teaching</a></li>
-<li><a href="#contact">Contact</a></li>
+<li><a href="./" aria-current="page">About</a></li>
+<li><a href="projects/">Projects</a></li>
+<li><a href="teaching/">Teaching</a></li>
+<li><a href="contact/">Contact</a></li>
 </ul>
 </nav>
 </div>
@@ -117,115 +122,20 @@ blockquote cite { font-style: normal; color: var(--muted); font-size: .92rem; }
 <p>Outside of work, I love to explore new hobbies, like learning salsa and bachata and making candles. On weekends, you can usually find me playing video game RPGs or conducting fieldwork in social behavior (watching trashy reality TV).</p>
 </section>
 
-<section id="projects">
-<h2>Projects</h2>
-
-<div class="project">
-<h3><a href="https://github.com/christinahbr/llm-conversation-coding">LLM conversation coding</a><span class="lang">Python</span></h3>
-<p>An LLM prompt and Python pipeline for coding shared reality moments in conversation transcripts, including agreement, thought similarity, synchronous speech, and co-constructing ideas.</p>
-<p class="more"><a href="https://github.com/christinahbr/llm-conversation-coding">Code</a></p>
-</div>
-
-<div class="project">
-<h3><a href="https://github.com/christinahbr/fnirs-pipeline-public">fNIRS preprocessing pipeline</a><span class="lang">MATLAB</span></h3>
-<p>A MATLAB pipeline for preprocessing fNIRS data from NIRx systems, for single-subject and hyperscanning studies.</p>
-<p class="more"><a href="https://github.com/christinahbr/fnirs-pipeline-public">Code</a></p>
-</div>
-
-<div class="project">
-<h3><a href="https://christinahbr.github.io/covid-clinician-information/">Clinician information sources during COVID-19</a><span class="lang">R</span></h3>
-<p>Analysis code for a national survey of more than 1,600 emergency physicians and nurses about where they turned for information early in the COVID-19 pandemic and how those sources related to adoption of emerging care practices.</p>
-<p class="more"><a href="https://christinahbr.github.io/covid-clinician-information/">Exploratory results</a><span class="sep" aria-hidden="true">·</span><a href="https://github.com/christinahbr/covid-clinician-information">Code</a></p>
-</div>
-
-<div class="project">
-<h3><a href="https://github.com/christinahbr/naive-realism-task">Naive realism task</a><span class="lang">PsychoPy, JavaScript</span></h3>
-<p>A reaction-time task built in PsychoPy with custom JavaScript, testing whether forming one interpretation of an ambiguous scene makes alternative interpretations harder to access.</p>
-<p class="more"><a href="https://github.com/christinahbr/naive-realism-task/blob/main/docs/results.md">Results from five studies</a><span class="sep" aria-hidden="true">·</span><a href="https://github.com/christinahbr/naive-realism-task">Code</a></p>
-</div>
-</section>
-
-<section id="teaching">
-<h2>Teaching</h2>
-<p>I've taught 13 courses across UCLA's Psychology Department and Anderson School of Management, from undergraduate lab sections to Executive MBA classes.</p>
-
-<div class="teach-group">
-<h3>UCLA Anderson School of Management</h3>
-<ul class="courses">
-<li><span class="course">Persuasion and Influence</span><span class="course-meta">Spring 2023, Spring 2025, and Fall 2025 · Noah Goldstein</span></li>
-<li><span class="course">Power and Influence in Diverse Organizations (Executive MBA)</span><span class="course-meta">Fall 2023 · Andrea Dittmann</span></li>
-<li><span class="course">Critical Milestones in Preparing for a Life of Leadership</span><span class="course-meta">Spring 2026 · Noah Goldstein and Peter Guber</span></li>
-</ul>
-</div>
-
-<div class="teach-group">
-<h3>UCLA Psychology</h3>
-<p>Introductory Psychology, Research Methods (three times), Cognitive Psychology, Health Psychology, Social Neuroscience, and Neuroscience of Emotion</p>
-</div>
-
-<div class="teach-group">
-<h3>Guest lectures</h3>
-<ul class="courses">
-<li><span class="course">Seeing Eye to Eye: How Beliefs and Social Interaction Shape Shared Understanding in the Brain</span><span class="course-meta">Social Neuroscience, UCLA, Winter 2026</span></li>
-<li><span class="course">Perceiving Others</span><span class="course-meta">Social Psychology, Los Angeles City College, Fall 2023</span></li>
-</ul>
-</div>
-
-<div class="teach-group">
-<h3>Student feedback</h3>
-<div class="quotes">
-<blockquote><p>…the way she broke down complex psychological concepts made them easier to grasp. Her explanations often included practical examples, which helped deepen our understanding and connect theory to real–life situations.</p><cite>Research Methods lab, Fall 2025</cite></blockquote>
-<blockquote><p>…she demonstrated that she was a powerful communicator and did a good job at explaining the concepts well.</p><cite>Social Neuroscience, Winter 2026</cite></blockquote>
-<blockquote><p>She exudes a warmth and willingness to help not common among TAs, and went above and beyond what was required for leading sections.</p><cite>Cognitive Psychology, Summer 2025</cite></blockquote>
-<blockquote><p>She was extremely knowledgeable about the subject, she was very approachable, and she made everyone feel like they belonged in this class.</p><cite>Research Methods lab, Fall 2025</cite></blockquote>
-</div>
-</div>
-</section>
-
-<section id="contact">
-<h2>Contact</h2>
-<p>Feel free to reach out on <a href="https://www.linkedin.com/in/christina-huber/">LinkedIn</a>! You can find my code on <a href="https://github.com/christinahbr">GitHub</a>.</p>
-</section>
-
-<svg class="skyline" viewBox="0 0 840 130" role="img" aria-label="Line drawing of the San Francisco skyline with the Golden Gate Bridge" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-  <!-- water / ground -->
-  <path d="M0 118 C60 114 110 120 170 117 S290 113 350 117 S470 121 540 116 S680 112 740 117 S810 120 840 117"/>
-  <!-- Golden Gate Bridge -->
-  <g>
-    <path d="M10 92 H318"/>
-    <path d="M10 96 H318" stroke-width="1"/>
-    <!-- towers -->
-    <path d="M86 117 V26 M98 117 V26 M84 26 H100 M86 44 H98 M86 62 H98 M86 80 H98"/>
-    <path d="M226 117 V26 M238 117 V26 M224 26 H240 M226 44 H238 M226 62 H238 M226 80 H238"/>
-    <!-- main cable -->
-    <path d="M10 74 Q50 50 92 28 Q162 96 232 28 Q276 52 318 74"/>
-    <!-- suspenders -->
-    <path stroke-width="0.9" d="M30 64 V92 M50 54 V92 M70 42 V92 M112 44 V92 M127 54 V92 M142 61 V92 M157 64 V92 M172 64 V92 M187 61 V92 M202 54 V92 M217 43 V92 M254 42 V92 M274 52 V92 M296 63 V92"/>
-  </g>
-  <!-- hill with Coit Tower -->
-  <path d="M330 117 C350 100 380 96 410 104 C425 108 435 114 445 117"/>
-  <path d="M376 98 V74 H386 V98 M374 74 H388 M376 70 H386 V74 M378 70 V66 H384 V70 M379 80 V96 M383 80 V96" stroke-width="1.3"/>
-  <!-- downtown -->
-  <g>
-    <path d="M445 117 V86 H462 V117"/>
-    <path d="M462 117 V74 H476 V117"/>
-    <!-- Transamerica Pyramid -->
-    <path d="M478 117 L494 32 L510 117 M494 32 V18 M486 72 L476 82 M502 72 L512 82"/>
-    <path d="M512 117 V80 H530 V117 M516 88 H526 M516 96 H526 M516 104 H526"/>
-    <!-- Salesforce Tower -->
-    <path d="M534 117 V28 C534 16 556 16 556 28 V117 M540 40 V112 M545 34 V112 M550 40 V112"/>
-    <path d="M558 117 V66 H574 V117 M562 74 H570 M562 84 H570 M562 94 H570"/>
-    <path d="M576 117 V52 H590 L596 46 V117 M580 60 V112 M586 58 V112 M592 54 V112"/>
-    <path d="M598 117 V78 H616 V117"/>
-    <path d="M618 117 V60 H630 V117 M622 66 V112 M626 66 V112"/>
-    <path d="M632 117 V88 H652 V117"/>
-  </g>
-  <!-- painted ladies -->
-  <path d="M662 117 V100 L670 92 L678 100 V117 M678 117 V100 L686 92 L694 100 V117 M694 117 V100 L702 92 L710 100 V117 M668 106 H672 M684 106 H688 M700 106 H704" stroke-width="1.3"/>
-  <!-- hill with Sutro Tower -->
-  <path d="M716 117 C740 98 780 92 812 104 C825 109 833 114 840 117"/>
-  <path d="M790 96 L784 40 M790 96 L796 40 M784 40 L790 30 L796 40 M778 52 H802 M780 66 H800 M790 30 V18 M778 52 V46 M802 52 V46 M784 66 L796 52 M796 66 L784 52" stroke-width="1.3"/>
-</svg>
+<svg class="skyline" viewBox="0 0 840 150" role="img" aria-label="Line drawing of the Golden Gate Bridge in fog">
+<path fill="var(--blue-soft)" opacity=".35" d="M0 92 C90 62 180 60 270 82 S450 110 560 80 S740 46 840 72 V150 H0Z"/>
+<g fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M240 33 Q420.0 155 600 33"/>
+<path d="M240 33 Q172.0 74.5 104 98"/>
+<path d="M600 33 Q668.0 74.5 736 98"/>
+<path class="thin" d="M252.9 41.4V98 M265.7 49.2V98 M278.6 56.3V98 M291.4 62.9V98 M304.3 68.8V98 M317.1 74.1V98 M330.0 78.8V98 M342.9 82.8V98 M355.7 86.2V98 M368.6 89.0V98 M381.4 91.2V98 M394.3 92.8V98 M407.1 93.7V98 M420.0 94.0V98 M432.9 93.7V98 M445.7 92.8V98 M458.6 91.2V98 M471.4 89.0V98 M484.3 86.2V98 M497.1 82.8V98 M510.0 78.8V98 M522.9 74.1V98 M535.7 68.8V98 M548.6 62.9V98 M561.4 56.3V98 M574.3 49.2V98 M587.1 41.4V98 M224.9 42.0V98 M209.8 50.6V98 M194.7 58.7V98 M179.6 66.3V98 M164.4 73.6V98 M149.3 80.3V98 M134.2 86.7V98 M119.1 92.6V98 M615.1 42.0V98 M630.2 50.6V98 M645.3 58.7V98 M660.4 66.3V98 M675.6 73.6V98 M690.7 80.3V98 M705.8 86.7V98 M720.9 92.6V98"/>
+<path d="M98 98H742"/><path class="thin" d="M98 103H742"/>
+<path d="M232.0 124 L233.5 30 M248.0 124 L246.5 30 M233.5 30H246.5"/>
+<path class="thin" d="M233.1 47.0H246.9 M233.1 64.0H246.9 M233.1 81.0H246.9 M232.7 104L247.3 120 M247.3 104L232.7 120"/>
+<path d="M592.0 124 L593.5 30 M608.0 124 L606.5 30 M593.5 30H606.5"/>
+<path class="thin" d="M593.1 47.0H606.9 M593.1 64.0H606.9 M593.1 81.0H606.9 M592.7 104L607.3 120 M607.3 104L592.7 120"/></g>
+<path fill="var(--blue-line)" opacity=".5" filter="url(#fog)" d="M0 112 C110 92 210 94 320 108 S520 128 640 106 S780 90 840 98 V150 H0Z"/>
+<path fill="var(--blue-mid)" opacity=".55" d="M0 132 C130 118 260 120 380 130 S600 142 720 126 S810 120 840 124 V150 H0Z"/>
+<defs><filter id="fog" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="3"/></filter></defs></svg>
 </main>
 </body>
 </html>
