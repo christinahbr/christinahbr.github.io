@@ -9,6 +9,10 @@
 body { font-family: "Avenir Next", Avenir, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.55; color: #222; margin: 0; background: #fff; }
 main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
 h1 { font-size: 2.1rem; margin: 0 0 .25rem; line-height: 1.2; }
+.header { display: flex; align-items: center; gap: 1.5rem; margin: 0 0 2rem; }
+.header .links { margin: 0; }
+.headshot { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; flex: none; }
+@media (max-width: 480px) { .header { flex-direction: column; align-items: flex-start; gap: 1rem; } .headshot { width: 112px; height: 112px; } }
 .links { margin: 0 0 2rem; font-size: 1rem; }
 .sep { color: #999; margin: 0 .55rem; }
 p { font-size: 1.05rem; margin: 0 0 1rem; }
@@ -27,8 +31,13 @@ a:focus-visible { outline: 2px solid #2a4d7a; outline-offset: 2px; }
 </head>
 <body>
 <main>
+<div class="header">
+<img class="headshot" src="headshot.jpg" alt="Christina Huber" width="132" height="132">
+<div>
 <h1>Christina Huber</h1>
 <p class="links"><a href="https://www.linkedin.com/in/christina-huber/">LinkedIn</a><span class="sep" aria-hidden="true">·</span><a href="https://scholar.google.com/citations?user=7BQt--UAAAAJ&amp;hl=en">Google Scholar</a><span class="sep" aria-hidden="true">·</span><a href="https://github.com/christinahbr">GitHub</a></p>
+</div>
+</div>
 
 <p>I'm a behavioral scientist finishing my Ph.D. in psychology at UCLA (expected early 2027), with training in social psychology, neuroscience, and quantitative methods. I study how people build shared understanding with each other and with AI, using experiments, surveys, LLM-assisted annotation of conversations, and neuroimaging (fNIRS hyperscanning and fMRI). I've also worked on health services research at RAND.</p>
 <p>I work mostly in R and Python, with some MATLAB for neuroimaging.</p>
@@ -54,8 +63,8 @@ a:focus-visible { outline: 2px solid #2a4d7a; outline-offset: 2px; }
 </div>
 
 <div class="project">
-<h3><a href="https://github.com/christinahbr/naive-realism-task">Naive realism task</a><span class="lang">PsychoPy</span></h3>
-<p>A reaction-time task testing whether forming one interpretation of an ambiguous scene makes alternative interpretations harder to access.</p>
+<h3><a href="https://github.com/christinahbr/naive-realism-task">Naive realism task</a><span class="lang">PsychoPy, JavaScript</span></h3>
+<p>A reaction-time task built in PsychoPy with custom JavaScript, testing whether forming one interpretation of an ambiguous scene makes alternative interpretations harder to access.</p>
 <p class="more"><a href="https://github.com/christinahbr/naive-realism-task/blob/main/docs/results.md">Results from five studies</a><span class="sep" aria-hidden="true">·</span><a href="https://github.com/christinahbr/naive-realism-task">Code</a></p>
 </div>
 </main>
