@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact · Christina Huber</title>
-<meta name="description" content="Christina Huber, behavioral scientist at UCLA studying how people build shared understanding in conversation, with other humans and AI.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact · Christina Huber">
+<meta property="og:description" content="How to reach Christina Huber, behavioral scientist moving to San Francisco in February 2027.">
+<meta property="og:url" content="https://christinahbr.github.io/contact/">
+<meta property="og:image" content="https://christinahbr.github.io/headshot.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="How to reach Christina Huber, behavioral scientist moving to San Francisco in February 2027.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 :root {
@@ -17,7 +24,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { font-family: "Avenir Next", Avenir, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; color: var(--ink); margin: 0; background: #fff; }
+body { font-family: "Avenir Next", Avenir, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; color: var(--ink); margin: 0; background: #fff; display: flex; flex-direction: column; min-height: 100vh; }
 
 /* top bar */
 .topbar { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--blue-line); }
@@ -27,7 +34,7 @@ body { font-family: "Avenir Next", Avenir, system-ui, -apple-system, "Segoe UI",
 .pills a { display: inline-block; padding: .45rem 1.05rem; border-radius: 999px; background: var(--blue-soft); color: var(--ink); text-decoration: none; font-weight: 500; font-size: .98rem; transition: background .15s, color .15s; }
 .pills a:hover { background: var(--blue); color: #fff; }
 
-main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 3rem; }
+main { max-width: 46rem; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 3rem 1.25rem 3rem; flex: 1 0 auto; display: flex; flex-direction: column; }
 section { scroll-margin-top: 5rem; }
 
 /* hero */
@@ -44,7 +51,7 @@ h1 { font-size: 2.3rem; margin: 1rem 0 .2rem; line-height: 1.2; color: var(--blu
 /* text */
 p { font-size: 1.05rem; margin: 0 0 1rem; }
 h2 { font-size: 1.35rem; margin: 2.75rem 0 1rem; color: var(--blue); font-weight: 600; }
-a { color: var(--ink); font-weight: 600; text-decoration: none; background-image: linear-gradient(var(--blue-line), var(--blue-line)); background-size: 100% .35em; background-position: 0 92%; background-repeat: no-repeat; transition: background-size .15s; }
+a { color: var(--ink); font-weight: 600; text-decoration: none; background-image: linear-gradient(#b3d4e0, #b3d4e0); background-size: 100% .35em; background-position: 0 92%; background-repeat: no-repeat; transition: background-size .15s; }
 a:hover { background-size: 100% 100%; }
 a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 3px; }
 .pills a, .icons a, .brand { background-image: none; }
@@ -52,15 +59,14 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-ra
 /* projects */
 .project { background: var(--blue-soft); border-radius: 14px; padding: 1.1rem 1.35rem; margin: 0 0 1rem; }
 .project h3 { font-size: 1.08rem; margin: 0 0 .35rem; }
-.project h3 a { background-image: none; }
+.project h3 a { background-image: linear-gradient(#9cc6d5, #9cc6d5); }
 .project h3 a:hover { color: var(--blue); }
 .project p { font-size: 1rem; margin: 0 0 .5rem; color: #2b3940; }
 .project .more { font-size: .97rem; margin: 0; }
-.project .more a { background-image: linear-gradient(#b3d4e0, #b3d4e0); }
+.project .more a { background-image: linear-gradient(#9cc6d5, #9cc6d5); }
 .lang { font-size: .9rem; color: var(--muted); font-weight: 500; margin-left: .45rem; }
 .sep { color: var(--blue-mid); margin: 0 .55rem; }
 
-.teach-group { margin: 0 0 1.4rem; }
 .teach-group { margin: 0 0 2rem; }
 #teaching h3 { font-size: 1.3rem; color: var(--blue); margin: 0 0 .6rem; }
 .courses { list-style: none; margin: 0; padding: 0; }
@@ -75,11 +81,14 @@ blockquote p { margin: 0 0 .35rem; font-style: italic; font-size: 1rem; }
 blockquote cite { font-style: normal; color: var(--muted); font-size: .92rem; }
 
 /* skyline */
-.skyline { display: block; width: 100%; max-width: 28rem; height: auto; margin: 3rem auto 0; color: #5a9ab2; }
+.skyline { display: block; width: 100%; max-width: 28rem; height: auto; margin: auto auto 0; padding-top: 3rem; color: #5a9ab2; }
 
 @media (max-width: 600px) {
   .topbar-inner { justify-content: center; }
   .brand { display: none; }
+  .topbar-inner { padding-left: .5rem; padding-right: .5rem; }
+  .pills { gap: .35rem; flex-wrap: nowrap; justify-content: center; }
+  .pills a { padding: .38rem .72rem; font-size: .9rem; }
   h1 { font-size: 1.9rem; }
   .headshot { width: 140px; height: 140px; }
 }
@@ -87,7 +96,7 @@ blockquote cite { font-style: normal; color: var(--muted); font-size: .92rem; }
 .skyline .thin { stroke-width: 1.1; opacity: .85; }
 .skyline { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .pills a[aria-current="page"] { background: var(--blue); color: #fff; }
-main > section > h2:first-child { font-size: 2rem; margin-top: 2.5rem; }
+main > section > h2:first-child { font-size: 2rem; margin-top: 0; }
 </style>
 </head>
 <body>
